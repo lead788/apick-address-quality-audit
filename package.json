@@ -1,0 +1,25 @@
+{
+  "name": "apick-address-quality-audit",
+  "version": "1.0.0",
+  "description": "주소 데이터 품질 점검 — 고객·배송 주소 DB 의 주소 품질을 등급(A~F)과 문제 항목으로 점검해 정정 대상을 가립니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "address-quality-audit": "bin/address-quality-audit.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/address-quality-audit.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "address",
+    "data-quality"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

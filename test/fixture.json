@@ -1,0 +1,60 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "서울특별시 강남구 역삼동 808",
+    "서울 어딘가"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/geo_address_quality": {
+      "summary": {
+        "total": 1,
+        "valid": 1
+      },
+      "items": [
+        {
+          "input": "서울특별시 강남구 역삼동 808",
+          "valid": true,
+          "score": 100,
+          "grade": "A",
+          "issues": []
+        }
+      ],
+      "cost": 30
+    }
+  },
+  "expect": {
+    "등급": "A",
+    "점수": 100
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울특별시 강남구 역삼동 808",
+      "주소": "서울특별시 강남구 역삼동 808",
+      "유효": "Y",
+      "점수": 100,
+      "등급": "A",
+      "문제": "",
+      "처리상태": "완료",
+      "플래그": ""
+    },
+    {
+      "입력값": "서울 어딘가",
+      "주소": "서울특별시 강남구 역삼동 808",
+      "유효": "Y",
+      "점수": 100,
+      "등급": "A",
+      "문제": "",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/geo_address_quality",
+    "/rest/geo_address_quality"
+  ],
+  "expectedFirstParams": {
+    "addresses": "서울특별시 강남구 역삼동 808"
+  }
+}

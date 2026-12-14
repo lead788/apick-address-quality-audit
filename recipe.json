@@ -1,0 +1,85 @@
+{
+  "id": "apick-address-quality-audit",
+  "bin": "address-quality-audit",
+  "title": "주소 데이터 품질 점검",
+  "description": "고객·배송 주소 DB 의 주소 품질을 등급(A~F)과 문제 항목으로 점검해 정정 대상을 가립니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "trim"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geo_address_quality",
+      "params": {
+        "addresses": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "주소",
+      "path": [
+        "input"
+      ]
+    },
+    {
+      "name": "유효",
+      "path": [
+        "valid"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "점수",
+      "path": [
+        "score"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "등급",
+      "path": [
+        "grade"
+      ]
+    },
+    {
+      "name": "문제",
+      "path": [
+        "issues"
+      ],
+      "fmt": "join:, "
+    }
+  ],
+  "rows": {
+    "path": [
+      "items"
+    ]
+  },
+  "flags": [
+    {
+      "label": "정정 필요",
+      "when": [
+        {
+          "col": "유효",
+          "op": "eq",
+          "value": "N"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "등급",
+      "title": "등급 분포"
+    },
+    {
+      "type": "avg",
+      "col": "점수",
+      "title": "평균 점수"
+    }
+  ]
+}
